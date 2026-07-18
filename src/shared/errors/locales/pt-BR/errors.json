@@ -1,0 +1,10 @@
+{
+  "generic": "Ocorreu um erro. Tente novamente.",
+  "networkError": "Falha de conexão. Verifique sua internet.",
+  "unauthorized": "Você não possui permissão para acessar esta página.",
+  "notFound": "Conteúdo não encontrado.",
+  "forbiddenTitle": "403",
+  "unauthorizedTitle": "401",
+  "notFoundTitle": "404",
+  "authErrorTitle": "Erro de autenticação"
+}

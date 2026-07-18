@@ -1,0 +1,23 @@
+{
+  "navbar": {
+    "logoAlt": "Localiza",
+    "greeting": "Olá, {name}",
+    "changePassword": "Alterar senha",
+    "signOut": "Sair",
+    "signIn": "Entrar"
+  },
+  "buttons": {
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "back": "Voltar",
+    "edit": "Editar",
+    "delete": "Excluir",
+    "create": "Criar",
+    "tryAgain": "Tentar novamente",
+    "backToHome": "Voltar para a página inicial"
+  },
+  "loading": "Carregando...",
+  "auth": {
+    "redirecting": "Redirecionando para o login..."
+  }
+}

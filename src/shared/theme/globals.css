@@ -1,0 +1,129 @@
+@import 'tailwindcss';
+@import '@heroui/styles';
+
+/* ── Theme: Light ─────────────────────────────────────────────────── */
+:root,
+[data-theme='light'] {
+  --accent: #3366ff;
+  --accent-foreground: #ffffff;
+
+  --background: #ffffff;
+  --foreground: #000000;
+
+  --surface: #ffffff;
+  --surface-foreground: #111827;
+
+  --default: #ececec;
+  --default-foreground: #111827;
+
+  --success: #22c55e;
+  --success-foreground: #052e16;
+
+  --warning: #facc15;
+  --warning-foreground: #422006;
+
+  --danger: #ef4444;
+  --danger-foreground: #450a0a;
+
+  --border: #dcdcdc;
+  --separator: #dcdcdc;
+  --focus: #3366ff;
+}
+
+/* ── Theme: Dark ──────────────────────────────────────────────────── */
+.dark,
+[data-theme='dark'] {
+  --accent: #3366ff;
+  --accent-foreground: #ffffff;
+
+  --background: radial-gradient(ellipse at top center, #0d121f 0%, #09090b 70%, #020203 90%);
+  --foreground: #ffffff;
+
+  --surface: #18181b;
+  --surface-foreground: #ffffff;
+
+  --default: #27272a;
+  --default-foreground: #ffffff;
+
+  --success: #22c55e;
+  --success-foreground: #052e16;
+
+  --warning: #facc15;
+  --warning-foreground: #422006;
+
+  --danger: #ef4444;
+  --danger-foreground: #450a0a;
+
+  --border: #4c5a69;
+  --separator: #4c5a69;
+  --focus: #3366ff;
+}
+
+:root {
+  --header-height: 64px;
+  --footer-height: 65px;
+  --envbar-height: 20px;
+
+  --radius: 0.5rem;
+  --field-radius: 0.5rem;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+.dark {
+  background: radial-gradient(ellipse at top center, #0d121f 0%, #09090b 70%, #020203 90%);
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--border);
+  }
+
+  body {
+    min-height: 100vh;
+    margin: 0;
+    background-attachment: fixed;
+  }
+
+  @media screen and (max-width: 768px) {
+    input[type='text'],
+    input[type='email'],
+    input[type='tel'],
+    input[type='number'],
+    select,
+    textarea {
+      font-size: 18px !important;
+    }
+  }
+}
+
+@keyframes shake {
+  0% {
+    transform: translateX(0);
+  }
+  10% {
+    transform: translateX(-6px);
+  }
+  20% {
+    transform: translateX(6px);
+  }
+  30% {
+    transform: translateX(-4px);
+  }
+  40% {
+    transform: translateX(4px);
+  }
+  50% {
+    transform: translateX(-2px);
+  }
+  60% {
+    transform: translateX(2px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
