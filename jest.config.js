@@ -49,10 +49,6 @@ const ESM_PACKAGES = [
   '@formatjs/icu-skeleton-parser',
   '@formatjs/intl-localematcher',
   'intl-messageformat',
-  'jose',
-  'next-auth',
-  '@auth/core',
-  '@panva',
 ]
 const ESM_PNPM_PACKAGES = ESM_PACKAGES.map((p) => p.replace('/', '+'))
 

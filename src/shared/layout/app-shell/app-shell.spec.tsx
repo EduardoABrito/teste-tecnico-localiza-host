@@ -6,6 +6,10 @@ import commonMessages from '@/shared/i18n/locales/pt-BR/common.json'
 
 import { AppShell } from './app-shell.component'
 
+jest.mock('next/navigation', () => ({
+  useRouter: () => ({ push: jest.fn(), refresh: jest.fn() }),
+}))
+
 jest.mock('@/shared/layout/env-bar', () => ({
   EnvBar: ({ env }: { env: string }) => <div data-testid="env-bar">{env}</div>,
 }))
@@ -27,16 +31,6 @@ jest.mock(
       },
     ),
 )
-
-jest.mock('@/shared/auth/utils', () => ({
-  openKeycloakPasswordChange: jest.fn(),
-}))
-
-jest.mock('next-auth/react', () => ({
-  useSession: () => ({ data: null, status: 'unauthenticated' }),
-  signIn: jest.fn(),
-  signOut: jest.fn(),
-}))
 
 const renderWithProviders = (ui: React.ReactElement) =>
   render(

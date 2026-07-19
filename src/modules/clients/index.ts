@@ -1,0 +1,6 @@
+export { ClientNotFoundError } from './errors'
+export { clientsLocales, type ClientsMessages } from './locales'
+export { ClientCreateScreen } from './screens/client-create-screen'
+export { ClientEditScreen } from './screens/client-edit-screen'
+export { ClientsListScreen } from './screens/clients-list-screen'
+export type { Address, Client, ClientCreateInput, ClientListItem, ClientUpdateInput } from './types/client.types'

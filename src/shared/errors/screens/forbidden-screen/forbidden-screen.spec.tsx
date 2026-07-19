@@ -4,8 +4,8 @@ import { render, screen } from '@testing-library/react'
 
 import { ForbiddenScreen } from './forbidden-screen.screen'
 
-jest.mock('next-auth/react', () => ({
-  signOut: jest.fn(),
+jest.mock('next/navigation', () => ({
+  useRouter: () => ({ push: jest.fn() }),
 }))
 
 const messages = {

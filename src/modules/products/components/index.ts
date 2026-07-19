@@ -1,6 +1,0 @@
-﻿export type { ProductCardParams } from './product-card'
-export { ProductCard } from './product-card'
-export type { ProductFilterBarParams } from './product-filter-bar'
-export { ProductFilterBar } from './product-filter-bar'
-export type { ProductFormMode,ProductFormParams } from './product-form'
-export { ProductForm } from './product-form'

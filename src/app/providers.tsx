@@ -5,7 +5,6 @@ import { ThemeProvider } from 'next-themes'
 import { Toast } from '@heroui/react'
 import { SerwistProvider } from '@serwist/next/react'
 
-import { AuthProvider } from '@/shared/auth'
 import { I18nProvider } from '@/shared/i18n'
 import { GlobalLoadingOverlay, GlobalLoadingProvider } from '@/shared/loading'
 import { MswProvider } from '@/shared/mocks'
@@ -21,9 +20,8 @@ export const Providers = async ({ children }: ProvidersParams) => {
   const messages = await getMessages()
 
   return (
-    <SerwistProvider swUrl="/sw.js">
-      <AuthProvider>
-        <ReactQueryProvider>
+    <SerwistProvider swUrl="/sw.js" disable={process.env.NODE_ENV !== 'production'}>
+      <ReactQueryProvider>
           <I18nProvider locale={locale} messages={messages}>
             <GlobalLoadingProvider>
               <GlobalLoadingOverlay />
@@ -37,8 +35,7 @@ export const Providers = async ({ children }: ProvidersParams) => {
               </NuqsProvider>
             </GlobalLoadingProvider>
           </I18nProvider>
-        </ReactQueryProvider>
-      </AuthProvider>
+      </ReactQueryProvider>
     </SerwistProvider>
   )
 }

@@ -1,5 +1,4 @@
 import React from "react";
-import { SessionProvider } from "next-auth/react";
 import { NextIntlClientProvider } from "next-intl";
 
 import type { Preview } from "@storybook/nextjs-vite";
@@ -49,26 +48,24 @@ const preview: Preview = {
   },
   decorators: [
     (Story) => (
-      <SessionProvider session={null}>
-        <QueryClientProvider client={queryClient}>
-          <NextIntlClientProvider
-            locale={STORYBOOK_LOCALE}
-            messages={messages}
-            timeZone="America/Sao_Paulo"
-          >
-            <GlobalLoadingProvider>
-              <GlobalLoadingOverlay />
-              <NuqsAdapter>
-                <ThemeProvider>
-                  <div className="light bg-background text-foreground min-h-screen">
-                    <Story />
-                  </div>
-                </ThemeProvider>
-              </NuqsAdapter>
-            </GlobalLoadingProvider>
-          </NextIntlClientProvider>
-        </QueryClientProvider>
-      </SessionProvider>
+      <QueryClientProvider client={queryClient}>
+        <NextIntlClientProvider
+          locale={STORYBOOK_LOCALE}
+          messages={messages}
+          timeZone="America/Sao_Paulo"
+        >
+          <GlobalLoadingProvider>
+            <GlobalLoadingOverlay />
+            <NuqsAdapter>
+              <ThemeProvider>
+                <div className="light bg-background text-foreground min-h-screen">
+                  <Story />
+                </div>
+              </ThemeProvider>
+            </NuqsAdapter>
+          </GlobalLoadingProvider>
+        </NextIntlClientProvider>
+      </QueryClientProvider>
     ),
   ],
 };

@@ -1,0 +1,89 @@
+{
+  "list": {
+    "title": "Clientes",
+    "subtitle": "Gerencie o cadastro de clientes",
+    "empty": "Nenhum cliente encontrado",
+    "newClient": "Novo cliente",
+    "loading": "Carregando clientes...",
+    "errorTitle": "Erro ao carregar clientes",
+    "errorRetry": "Tentar novamente",
+    "searchPlaceholder": "Buscar por nome ou e-mail...",
+    "columns": {
+      "name": "Nome",
+      "email": "E-mail",
+      "phone": "Telefone",
+      "city": "Cidade",
+      "actions": "Ações"
+    },
+    "actions": {
+      "edit": "Editar",
+      "delete": "Excluir"
+    },
+    "pagination": {
+      "previous": "Anterior",
+      "next": "Próxima",
+      "info": "Página {page} de {totalPages}"
+    }
+  },
+  "delete": {
+    "title": "Excluir cliente",
+    "message": "Tem certeza que deseja excluir {name}? Esta ação não pode ser desfeita.",
+    "confirm": "Excluir",
+    "cancel": "Cancelar"
+  },
+  "form": {
+    "createTitle": "Novo cliente",
+    "editTitle": "Editar cliente",
+    "identitySection": "Dados do cliente",
+    "addressSection": "Endereço",
+    "nameLabel": "Nome",
+    "namePlaceholder": "Nome completo",
+    "emailLabel": "E-mail",
+    "emailPlaceholder": "nome@exemplo.com",
+    "phoneLabel": "Telefone",
+    "phonePlaceholder": "(31) 98888-1234",
+    "submit": "Salvar",
+    "cancel": "Cancelar",
+    "saving": "Salvando...",
+    "loading": "Carregando cliente..."
+  },
+  "address": {
+    "offlineWarning": "Módulo de endereço (Remote) indisponível — preenchimento manual.",
+    "zipCode": "CEP",
+    "zipCodePlaceholder": "00000-000",
+    "zipCodeDescription": "Digite o CEP para preencher o endereço.",
+    "zipCodeSearching": "Buscando CEP",
+    "street": "Logradouro",
+    "streetPlaceholder": "Rua, avenida...",
+    "number": "Número",
+    "numberPlaceholder": "123",
+    "complement": "Complemento",
+    "complementPlaceholder": "Apto, bloco (opcional)",
+    "neighborhood": "Bairro",
+    "neighborhoodPlaceholder": "Bairro",
+    "city": "Cidade",
+    "cityPlaceholder": "Cidade",
+    "state": "Estado",
+    "statePlaceholder": "UF"
+  },
+  "errors": {
+    "notFoundTitle": "Cliente não encontrado",
+    "notFoundDescription": "O cliente solicitado não existe ou foi removido.",
+    "loadFailed": "Não foi possível carregar o cliente.",
+    "saveFailed": "Falha ao salvar o cliente.",
+    "nameRequired": "Informe o nome do cliente",
+    "nameMin": "O nome deve ter ao menos 3 caracteres",
+    "emailRequired": "Informe o e-mail",
+    "emailInvalid": "Informe um e-mail válido",
+    "phoneRequired": "Informe o telefone",
+    "phoneInvalid": "Telefone inválido. Use (00) 00000-0000",
+    "zipCodeRequired": "Informe o CEP",
+    "zipCodeInvalid": "CEP inválido. Use 00000-000",
+    "streetRequired": "Informe o logradouro",
+    "numberRequired": "Informe o número",
+    "neighborhoodRequired": "Informe o bairro",
+    "cityRequired": "Informe a cidade",
+    "stateRequired": "Informe o estado",
+    "stateInvalid": "Estado deve ter 2 letras (UF)"
+  }
+}

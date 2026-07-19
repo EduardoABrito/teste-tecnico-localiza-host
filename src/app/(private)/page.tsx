@@ -1,1 +1,5 @@
-export { HomeScreen as default } from '@/modules/home'
+import { redirect } from 'next/navigation'
+
+export default function HomePage() {
+  redirect('/clients')
+}

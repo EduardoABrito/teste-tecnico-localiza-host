@@ -7,9 +7,7 @@ import { defineConfig, devices } from '@playwright/test'
  * `src/modules/products/products.e2e.ts`). `testDir` aponta para `src/` e
  * `testMatch` filtra por extensão `.e2e.ts`.
  *
- * Bypass de auth: NÃO setamos `TESTING=true` globalmente — cada spec que precisa
- * de bypass adiciona o cookie `e2e_auth_bypass=true` em `beforeEach`. Assim os
- * testes que validam o redirect de auth podem rodar sem bypass.
+ * App roda sem auth — nenhum bypass é necessário nos specs.
  *
  * MSW: o `webServer` sobe `pnpm dev` com `NEXT_PUBLIC_API_MOCKING=enabled`,
  * portanto os handlers em `src/modules/{m}/mocks/` ficam ativos durante os specs.

@@ -1,2 +1,2 @@
-﻿export { BreadcrumbsAuto } from './breadcrumbs.component'
-export type { BreadcrumbsAutoParams } from './breadcrumbs.types'
+﻿export { BreadcrumbsAuto } from './Breadcrumbs.component'
+export type { BreadcrumbsAutoParams } from './Breadcrumbs.types'

@@ -1,0 +1,89 @@
+{
+  "list": {
+    "title": "Clients",
+    "subtitle": "Manage client records",
+    "empty": "No clients found",
+    "newClient": "New client",
+    "loading": "Loading clients...",
+    "errorTitle": "Failed to load clients",
+    "errorRetry": "Try again",
+    "searchPlaceholder": "Search by name or email...",
+    "columns": {
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "city": "City",
+      "actions": "Actions"
+    },
+    "actions": {
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next",
+      "info": "Page {page} of {totalPages}"
+    }
+  },
+  "delete": {
+    "title": "Delete client",
+    "message": "Are you sure you want to delete {name}? This action cannot be undone.",
+    "confirm": "Delete",
+    "cancel": "Cancel"
+  },
+  "form": {
+    "createTitle": "New client",
+    "editTitle": "Edit client",
+    "identitySection": "Client data",
+    "addressSection": "Address",
+    "nameLabel": "Name",
+    "namePlaceholder": "Full name",
+    "emailLabel": "Email",
+    "emailPlaceholder": "name@example.com",
+    "phoneLabel": "Phone",
+    "phonePlaceholder": "(31) 98888-1234",
+    "submit": "Save",
+    "cancel": "Cancel",
+    "saving": "Saving...",
+    "loading": "Loading client..."
+  },
+  "address": {
+    "offlineWarning": "Address module (Remote) unavailable — manual entry.",
+    "zipCode": "ZIP code",
+    "zipCodePlaceholder": "00000-000",
+    "zipCodeDescription": "Enter the ZIP code to fill in the address.",
+    "zipCodeSearching": "Looking up ZIP code",
+    "street": "Street",
+    "streetPlaceholder": "Street, avenue...",
+    "number": "Number",
+    "numberPlaceholder": "123",
+    "complement": "Complement",
+    "complementPlaceholder": "Apt, block (optional)",
+    "neighborhood": "Neighborhood",
+    "neighborhoodPlaceholder": "Neighborhood",
+    "city": "City",
+    "cityPlaceholder": "City",
+    "state": "State",
+    "statePlaceholder": "State"
+  },
+  "errors": {
+    "notFoundTitle": "Client not found",
+    "notFoundDescription": "The requested client doesn't exist or was removed.",
+    "loadFailed": "Failed to load client.",
+    "saveFailed": "Failed to save client.",
+    "nameRequired": "Enter the client's name",
+    "nameMin": "Name must be at least 3 characters",
+    "emailRequired": "Enter the email",
+    "emailInvalid": "Enter a valid email",
+    "phoneRequired": "Enter the phone",
+    "phoneInvalid": "Invalid phone. Use (00) 00000-0000",
+    "zipCodeRequired": "Enter the ZIP code",
+    "zipCodeInvalid": "Invalid ZIP code. Use 00000-000",
+    "streetRequired": "Enter the street",
+    "numberRequired": "Enter the number",
+    "neighborhoodRequired": "Enter the neighborhood",
+    "cityRequired": "Enter the city",
+    "stateRequired": "Enter the state",
+    "stateInvalid": "State must have 2 letters (UF)"
+  }
+}

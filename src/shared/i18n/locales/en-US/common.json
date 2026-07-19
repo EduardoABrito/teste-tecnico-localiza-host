@@ -1,0 +1,23 @@
+{
+  "navbar": {
+    "logoAlt": "Localiza",
+    "greeting": "Hi, {name}",
+    "changePassword": "Change password",
+    "signOut": "Sign out",
+    "signIn": "Sign in"
+  },
+  "buttons": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "back": "Back",
+    "edit": "Edit",
+    "delete": "Delete",
+    "create": "Create",
+    "tryAgain": "Try again",
+    "backToHome": "Back to home"
+  },
+  "loading": "Loading...",
+  "auth": {
+    "redirecting": "Redirecting to login..."
+  }
+}

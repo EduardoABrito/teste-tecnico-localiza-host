@@ -1,4 +1,3 @@
-import { auth } from '@/auth'
 import { env } from '@/config/env'
 
 import type { HttpRequestInit, HttpResponse } from '../http.types'
@@ -16,14 +15,12 @@ function buildUrl(baseURL: string, path: string, params?: Record<string, string 
 }
 
 async function serverRequest<T>(
-  token: string | null,
   method: string,
   path: string,
   init?: HttpRequestInit,
 ): Promise<HttpResponse<T>> {
   const url = buildUrl(env.NEXT_PUBLIC_API_BASE_URL, path, init?.params)
   const headers = new Headers(init?.headers)
-  if (token) headers.set('Authorization', `Bearer ${token}`)
   if (!headers.has('Accept')) headers.set('Accept', 'application/json')
 
   let body: BodyInit | undefined
@@ -62,17 +59,14 @@ async function serverRequest<T>(
 }
 
 export async function serverHttp() {
-  const session = await auth()
-  const accessToken = session?.authTokens?.accessToken ?? null
-
   return {
-    get: <T>(path: string, init?: HttpRequestInit) => serverRequest<T>(accessToken, 'GET', path, init),
+    get: <T>(path: string, init?: HttpRequestInit) => serverRequest<T>('GET', path, init),
     post: <T>(path: string, body: unknown, init?: HttpRequestInit) =>
-      serverRequest<T>(accessToken, 'POST', path, { ...init, body }),
+      serverRequest<T>('POST', path, { ...init, body }),
     put: <T>(path: string, body: unknown, init?: HttpRequestInit) =>
-      serverRequest<T>(accessToken, 'PUT', path, { ...init, body }),
+      serverRequest<T>('PUT', path, { ...init, body }),
     patch: <T>(path: string, body: unknown, init?: HttpRequestInit) =>
-      serverRequest<T>(accessToken, 'PATCH', path, { ...init, body }),
-    delete: <T>(path: string, init?: HttpRequestInit) => serverRequest<T>(accessToken, 'DELETE', path, init),
+      serverRequest<T>('PATCH', path, { ...init, body }),
+    delete: <T>(path: string, init?: HttpRequestInit) => serverRequest<T>('DELETE', path, init),
   }
 }

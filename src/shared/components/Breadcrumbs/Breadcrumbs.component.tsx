@@ -2,7 +2,7 @@
 
 import { Breadcrumbs } from '@heroui/react'
 
-import { BreadcrumbsAutoParams } from './breadcrumbs.types'
+import { BreadcrumbsAutoParams } from './Breadcrumbs.types'
 
 export const BreadcrumbsAuto = ({ pages }: BreadcrumbsAutoParams) => {
   return (

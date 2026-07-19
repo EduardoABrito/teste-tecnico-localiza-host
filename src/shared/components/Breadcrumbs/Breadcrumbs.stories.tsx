@@ -1,6 +1,6 @@
 ﻿import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 
-import { BreadcrumbsAuto } from './breadcrumbs.component'
+import { BreadcrumbsAuto } from './Breadcrumbs.component'
 
 const meta: Meta<typeof BreadcrumbsAuto> = {
   title: 'shared/components/breadcrumbs',
@@ -15,7 +15,7 @@ export const Default: Story = {
   args: {
     pages: [
       { name: 'Home', href: '/' },
-      { name: 'Produtos', href: '/products' },
+      { name: 'Clientes', href: '/clients' },
       { name: 'Detalhe', href: '#' },
     ],
   },

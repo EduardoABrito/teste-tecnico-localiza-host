@@ -4,9 +4,9 @@ import Link from 'next/link'
 
 import { Logo } from '@/shared/components/logo'
 
+import { LocaleSwitcher } from './locale-switcher.component'
 import { styles } from './navbar.styles'
 import { ThemeSwitcher } from './theme-switcher.component'
-import { UserDropdown } from './user-dropdown.component'
 
 export const Navbar = () => {
   return (
@@ -19,8 +19,8 @@ export const Navbar = () => {
         </div>
 
         <div className="flex flex-1 items-center justify-end gap-2">
+          <LocaleSwitcher />
           <ThemeSwitcher />
-          <UserDropdown />
         </div>
       </div>
     </header>

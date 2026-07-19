@@ -1,3 +1,3 @@
-import { productsHandlers } from '@/modules/products/mocks'
+import { clientsHandlers } from '@/modules/clients/mocks'
 
-export const handlers = [...productsHandlers]
+export const handlers = [...clientsHandlers]

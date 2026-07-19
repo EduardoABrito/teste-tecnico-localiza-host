@@ -6,16 +6,8 @@ export const Logo = ({ className = 'h-50 w-65' }: { className?: string }) => (
   <span
     role="img"
     aria-label="Localiza Logo"
-    className={cn('inline-block bg-current', className)}
-    style={{
-      WebkitMaskImage: "url('/assets/logo.svg')",
-      maskImage: "url('/assets/logo.svg')",
-      WebkitMaskRepeat: 'no-repeat',
-      maskRepeat: 'no-repeat',
-      WebkitMaskSize: 'contain',
-      maskSize: 'contain',
-      WebkitMaskPosition: 'right center',
-      maskPosition: 'right center',
-    }}
-  />
+    className={cn('inline-flex items-center justify-end whitespace-nowrap text-lg font-bold tracking-tight', className)}
+  >
+    Localiza
+  </span>
 )

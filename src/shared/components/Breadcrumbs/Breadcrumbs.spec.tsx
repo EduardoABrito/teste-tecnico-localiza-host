@@ -1,17 +1,17 @@
 ﻿import { render, screen } from '@testing-library/react'
 
-import { BreadcrumbsAuto } from './breadcrumbs.component'
+import { BreadcrumbsAuto } from './Breadcrumbs.component'
 
 describe('BreadcrumbsAuto', () => {
   it('renderiza cada página informada com o nome correspondente', () => {
     render(
       <BreadcrumbsAuto
-        pages={[{ name: 'Home', href: '/' }, { name: 'Produtos', href: '/products' }, { name: 'Detalhe' }]}
+        pages={[{ name: 'Home', href: '/' }, { name: 'Clientes', href: '/clients' }, { name: 'Detalhe' }]}
       />,
     )
     expect(screen.getByTestId('Breadcrumbs')).toBeInTheDocument()
     expect(screen.getByText('Home')).toBeInTheDocument()
-    expect(screen.getByText('Produtos')).toBeInTheDocument()
+    expect(screen.getByText('Clientes')).toBeInTheDocument()
     expect(screen.getByText('Detalhe')).toBeInTheDocument()
   })
 

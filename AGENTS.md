@@ -11,11 +11,7 @@ Boilerplate Next.js Localiza.
 - **Ícones**: `lucide-react`. Uso: `<NomeDoIcone size={20} />`. Importação named direta (`import { Moon, Sun } from 'lucide-react'`). Proibido outros pacotes de ícones.
 - **Layout**: componentes locais em `src/shared/layout/` — `EnvBar`, `Navbar`, `Footer` e `AppShell`. Composição: `AppShell` = `EnvBar` + `Navbar` + `{children}` + `Footer`.
 - **HTTP**: consumir SEMPRE via `@/shared/http` (`clientHttp`, `serverHttp`, `unwrap`, `toQueryParams`). Wrapper obrigatório (D6). ESLint impede fetch/axios direto em `src/modules/**`.
-- **Auth**: `next-auth` v4 com Keycloak. Config central em `src/auth.ts` (exporta `authOptions`, `GET`, `POST`). Utils Keycloak em `src/shared/auth/utils.ts`. Proibido reimplementar middleware, jwt decode, redirect de auth, rota `/api/auth/*` custom.
-  - Server-side session: `getServerSession(authOptions)` de `next-auth/next`.
-  - Client-side: `useSession()` de `next-auth/react`. Logout via `signOut()`.
-  - Middleware de auth em `src/middleware.ts` — NÃO modificar a lógica; só configurar `PRIVATE_ROUTES` em `src/config/routes.ts`.
-  - Bypass E2E: cookie `e2e_auth_bypass=true` ou `TESTING=true`.
+- **Auth**: NÃO há autenticação. O boilerplate Keycloak/`next-auth` foi removido — sem middleware/guard, sem SSO, sem rotas `/auth/*` nem `/api/auth/*`. Todas as rotas são públicas.
 - **Forms**: `react-hook-form` + `zodResolver`.
 - **Data**: TanStack Query (client) ou Server Component (server). Proibido `useEffect` para fetch.
 - **Datas**: `date-fns` (UTC via `@date-fns/utc`). Proibido `moment`, `dayjs`.
@@ -31,12 +27,12 @@ Boilerplate Next.js Localiza.
 | ------------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- | --------------------- |
 | **Unit**      | Jest (jsdom)                               | Hooks puros, schemas zod, services HTTP (com MSW), classes (errors), formatters/utils                                      | `pnpm test`           |
 | **Component** | Storybook + Vitest browser (Chromium real) | Componentes/screens com interação real (focus, animation, a11y, eventos do DOM) — usar `play` functions nas `.stories.tsx` | `pnpm test-storybook` |
-| **E2E**       | Playwright                                 | User flows ponta-a-ponta: login, navegação multi-página, form com MSW, middleware                                          | `pnpm test:e2e`       |
+| **E2E**       | Playwright                                 | User flows ponta-a-ponta: navegação multi-página, form com MSW                                                             | `pnpm test:e2e`       |
 
 - Use **Jest** quando o teste é de lógica pura ou hook isolado.
 - Use **Storybook play** quando precisa do DOM real, focus management, ou A11y.
 - Use **Playwright** quando o teste exige a app rodando ponta-a-ponta.
-- Bypass de auth em E2E: cookie `e2e_auth_bypass=true` (configurado em `middleware.ts`); MSW ativo via `NEXT_PUBLIC_API_MOCKING=enabled`.
+- Sem auth: E2E não precisa de bypass. MSW ativo via `NEXT_PUBLIC_API_MOCKING=enabled`.
 - **E2E (Playwright)** — escala por tamanho do módulo:
   - **Default (≤ 5 flows / ~300 linhas)**: um arquivo `{nome}.e2e.ts` no root do módulo (`src/modules/products/products.e2e.ts`).
   - **Quando o módulo cresce (6+ flows ou 300+ linhas)**: pasta `src/modules/{nome}/e2e/` com um arquivo por flow.
@@ -113,7 +109,6 @@ Mesma mecânica para components (`.component.tsx` em pasta com barrel).
 **Exceções autorizadas para screens fora de `modules/{m}/`** (apenas estas):
 
 - `src/shared/errors/screens/` — `not-found.screen.tsx`, `forbidden.screen.tsx`, `unauthorized.screen.tsx`, `auth-error.screen.tsx`.
-- `src/shared/auth/screens/` — `signin.screen.tsx`.
 
 Subcomponentes privados moram na mesma pasta do pai (`component.sub-x.component.tsx`) e **não** são re-exportados pelo barrel (D2).
 
@@ -245,9 +240,7 @@ const mutation = useMutation({
 
 ## Rotas
 
-- Toda rota privada nova entra em `src/config/routes.ts` (`PRIVATE_ROUTES`).
-- Middleware em `src/middleware.ts` — NÃO modificar a lógica; só configurar `PRIVATE_ROUTES`.
-- Bypass E2E via `TESTING=true` ou cookie `e2e_auth_bypass` é a única exceção permitida.
+- Todas as rotas são públicas — não há middleware/guard de auth.
 
 ## Feature flags
 
@@ -292,8 +285,6 @@ const mutation = useMutation({
 - Sem string literal visível ao usuário em `modules/**` — sempre via `useLocale`/`useTranslate`.
 - Sem enum.
 - Sem `moment`/`dayjs`.
-- Sem reimplementação de middleware de auth.
-- Sem leitura manual de token/roles do Keycloak.
 - Sem `confirm()` nativo — usar Dialog.
 - Sem `<input>` / `<button>` nativo quando o DS tiver equivalente.
 - Sem sub-pacotes individuais de Hero UI (`@heroui/button`, etc.) — importar tudo de `@heroui/react`.
@@ -335,7 +326,7 @@ Invoque as skills abaixo com `/nome-da-skill` quando a tarefa se encaixar. **Ate
 ## Antes de codar
 
 - Leia este arquivo.
-- Use o módulo [`src/modules/products/`](./src/modules/products/) como referência para criar módulos novos.
+- Use o módulo [`src/modules/clients/`](./src/modules/clients/) como referência para criar módulos novos.
 
 ## Quando pedir confirmação
 

@@ -1,5 +1,0 @@
-export type { ProductCategory } from './categories.constant'
-export { CATEGORIES } from './categories.constant'
-export { PAGINATION } from './pagination.constant'
-export { QUERY_KEYS } from './query-keys.constant'
-export { URLS } from './urls.constant'

@@ -1,5 +1,0 @@
-export type { UseProductParams } from './useProduct.hook'
-export { useProduct } from './useProduct.hook'
-export { useProductMutations } from './useProductMutations.hook'
-export { useProducts } from './useProducts.hook'
-export { useProductsFilters } from './useProductsFilters.hook'

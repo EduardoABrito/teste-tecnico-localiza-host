@@ -1,17 +1,13 @@
+import { cookies } from 'next/headers'
 import { getRequestConfig } from 'next-intl/server'
 
-import { homeLocales, type HomeMessages } from '@/modules/home'
-import { productsLocales, type ProductsMessages } from '@/modules/products'
+import { clientsLocales, type ClientsMessages } from '@/modules/clients'
 import { errorsLocales, type ErrorsMessages } from '@/shared/errors'
 import { commonLocales, type CommonMessages } from '@/shared/i18n'
 
-export const I18N = {
-  DEFAULT_LOCALE: 'pt-BR',
-  TIME_ZONE: 'America/Sao_Paulo',
-  LOCALES: ['pt-BR'] as const,
-} as const
+import { I18N, isSupportedLocale, type SupportedLocale } from './i18n.constants'
 
-export type SupportedLocale = (typeof I18N.LOCALES)[number]
+export { I18N, isSupportedLocale, type SupportedLocale }
 
 /**
  * Registry de locales por módulo. Adicionar/remover módulo = uma linha aqui.
@@ -20,15 +16,13 @@ export type SupportedLocale = (typeof I18N.LOCALES)[number]
 const LOCALE_REGISTRY = {
   common: commonLocales,
   errors: errorsLocales,
-  home: homeLocales,
-  products: productsLocales,
+  clients: clientsLocales,
 } as const
 
 export type Messages = {
   common: CommonMessages
   errors: ErrorsMessages
-  home: HomeMessages
-  products: ProductsMessages
+  clients: ClientsMessages
 }
 
 async function loadMessages(locale: SupportedLocale): Promise<Messages> {
@@ -38,7 +32,8 @@ async function loadMessages(locale: SupportedLocale): Promise<Messages> {
 }
 
 export default getRequestConfig(async () => {
-  const locale = I18N.DEFAULT_LOCALE
+  const cookieLocale = (await cookies()).get(I18N.COOKIE_NAME)?.value
+  const locale = isSupportedLocale(cookieLocale) ? cookieLocale : I18N.DEFAULT_LOCALE
   const messages = await loadMessages(locale)
   return {
     locale,

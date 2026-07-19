@@ -9,11 +9,10 @@ const envSchema = z.object({
   NEXT_PUBLIC_API_BASE_URL: z.string().url().default('http://localhost:3000/api'),
   NEXT_PUBLIC_API_MOCKING: z.enum(['enabled', 'disabled']).default('disabled'),
 
-  AUTH_URL: z.string().url().default('http://localhost:3000'),
-  AUTH_SECRET: z.string().min(1).default('mysecret'),
-  AUTH_KEYCLOAK_ISSUER: z.string().url().default('http://localhost:8080/realms/myrealm'),
-  AUTH_KEYCLOAK_ID: z.string().min(1).default('localiza'),
-  AUTH_KEYCLOAK_SECRET: z.string().optional(),
+  NEXT_PUBLIC_REMOTE_ENTRY: z
+    .string()
+    .url()
+    .default('http://localhost:3001/_next/static/chunks/remoteEntry.js'),
 
   FEATURE_FLAGS_PROVIDER: z.enum(['config', 'growthbook']).default('config'),
 

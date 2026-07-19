@@ -1,15 +1,8 @@
 'use client'
 
-import { getSession } from 'next-auth/react'
-
 import { env } from '@/config/env'
 
 import type { HttpRequestInit, HttpResponse } from '../http.types'
-
-async function getClientToken(): Promise<string | null> {
-  const session = await getSession()
-  return session?.authTokens?.accessToken ?? null
-}
 
 function buildUrl(baseURL: string, path: string, params?: Record<string, string | number | boolean>): string {
   const url = new URL(`${baseURL}${path}`)
@@ -22,10 +15,8 @@ function buildUrl(baseURL: string, path: string, params?: Record<string, string 
 }
 
 async function request<T>(method: string, path: string, init?: HttpRequestInit): Promise<HttpResponse<T>> {
-  const token = await getClientToken()
   const url = buildUrl(env.NEXT_PUBLIC_API_BASE_URL, path, init?.params)
   const headers = new Headers(init?.headers)
-  if (token) headers.set('Authorization', `Bearer ${token}`)
   if (!headers.has('Accept')) headers.set('Accept', 'application/json')
 
   let body: BodyInit | undefined

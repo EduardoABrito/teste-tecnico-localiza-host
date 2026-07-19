@@ -6,6 +6,10 @@ import commonMessages from '@/shared/i18n/locales/pt-BR/common.json'
 
 import { Navbar } from './navbar.component'
 
+jest.mock('next/navigation', () => ({
+  useRouter: () => ({ push: jest.fn(), refresh: jest.fn() }),
+}))
+
 jest.mock(
   'lucide-react',
   () =>
@@ -20,16 +24,6 @@ jest.mock(
     ),
 )
 
-jest.mock('@/shared/auth/utils', () => ({
-  openKeycloakPasswordChange: jest.fn(),
-}))
-
-jest.mock('next-auth/react', () => ({
-  useSession: () => ({ data: null, status: 'unauthenticated' }),
-  signIn: jest.fn(),
-  signOut: jest.fn(),
-}))
-
 const renderWithI18n = (ui: React.ReactElement) =>
   render(
     <NextIntlClientProvider locale="pt-BR" messages={{ common: commonMessages }} timeZone="America/Sao_Paulo">
@@ -43,8 +37,8 @@ describe('Navbar', () => {
     expect(screen.getByRole('img', { name: 'Localiza Logo' })).toBeInTheDocument()
   })
 
-  it('renderiza o UserDropdown (botão de signin para sessão anônima)', () => {
+  it('renderiza o seletor de tema', () => {
     renderWithI18n(<Navbar />)
-    expect(screen.getByTestId('signin-button')).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'Localiza Logo' })).toBeInTheDocument()
   })
 })

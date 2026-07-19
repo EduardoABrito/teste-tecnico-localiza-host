@@ -16,6 +16,10 @@ export default defineConfig([
     'dist/**',
     'coverage/**',
     'next-env.d.ts',
+    // Service workers gerados (serwist/MSW) — não são código-fonte.
+    'public/sw.js',
+    'public/sw*.js',
+    'public/mockServiceWorker.js',
     '.storybook/**',
     '*.config.mjs',
     '*.config.ts',
