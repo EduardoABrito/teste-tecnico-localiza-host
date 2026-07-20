@@ -1,8 +1,7 @@
 'use client'
 
-import { Button } from '@heroui/react'
+import { AlertDialog, Button } from '@heroui/react'
 
-import { styles } from './confirm-delete-dialog.styles'
 import type { ConfirmDeleteDialogParams } from './confirm-delete-dialog.types'
 
 export const ConfirmDeleteDialog = ({
@@ -15,28 +14,32 @@ export const ConfirmDeleteDialog = ({
   onConfirm,
   onCancel,
 }: ConfirmDeleteDialogParams) => {
-  if (!open) return null
-
   return (
-    <div
-      className={styles.backdrop()}
-      role="dialog"
-      aria-modal="true"
-      data-testid="confirm-delete-dialog"
-      onClick={onCancel}
+    <AlertDialog.Root
+      isOpen={open}
+      onOpenChange={(isOpen) => {
+        if (!isOpen) onCancel()
+      }}
     >
-      <div className={styles.dialog()} onClick={(event) => event.stopPropagation()}>
-        <h2 className={styles.title()}>{title}</h2>
-        <p className={styles.message()}>{message}</p>
-        <div className={styles.actions()}>
-          <Button variant="outline" onPress={onCancel}>
-            {cancelLabel}
-          </Button>
-          <Button variant="danger" isPending={isPending} onPress={onConfirm} data-testid="confirm-delete-button">
-            {confirmLabel}
-          </Button>
-        </div>
-      </div>
-    </div>
+      <AlertDialog.Backdrop isDismissable isKeyboardDismissDisabled={false}>
+        <AlertDialog.Container>
+          <AlertDialog.Dialog data-testid="confirm-delete-dialog">
+            <AlertDialog.Header>
+              <AlertDialog.Icon status="danger" />
+              <AlertDialog.Heading>{title}</AlertDialog.Heading>
+            </AlertDialog.Header>
+            <AlertDialog.Body>{message}</AlertDialog.Body>
+            <AlertDialog.Footer>
+              <Button variant="outline" onPress={onCancel}>
+                {cancelLabel}
+              </Button>
+              <Button variant="danger" isPending={isPending} onPress={onConfirm} data-testid="confirm-delete-button">
+                {confirmLabel}
+              </Button>
+            </AlertDialog.Footer>
+          </AlertDialog.Dialog>
+        </AlertDialog.Container>
+      </AlertDialog.Backdrop>
+    </AlertDialog.Root>
   )
 }
