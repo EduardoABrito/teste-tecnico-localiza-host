@@ -3,7 +3,7 @@
 Aplicação **Host** do teste técnico. Um CRUD de clientes com listagem, busca,
 paginação e internacionalização (pt-BR / en-US). Consome, em runtime via
 **Module Federation**, o componente `AddressForm` exposto pelo microfrontend
-**Remote** ([teste-tecnico-localiza-remote](../teste-tecnico-localiza-remote)),
+**Remote** ([teste-tecnico-localiza-remote](https://github.com/EduardoABrito/teste-tecnico-localiza-remote)),
 responsável pelo bloco de endereço com busca de CEP (ViaCEP).
 
 ## Stack
