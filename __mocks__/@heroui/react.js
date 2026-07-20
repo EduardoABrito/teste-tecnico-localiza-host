@@ -41,10 +41,72 @@ AlertDialogMock.Root = AlertDialogRootMock
   },
 )
 
+// `Card` real expõe subcomponentes (`Card.Footer`, ...) — o `ClientCard` usa `Card.Footer`.
+const CardMock = createNestedComponent('Card', ['Header', 'Body', 'Footer'])
+
+// `TextField` do react-aria emite `onChange(value: string)` (não evento) e propaga
+// `value`/`onBlur`/`name`/`type` para o `Input` filho via contexto. Espelhamos isso:
+// o `Input` mock renderiza um `<input>` real e liga `onChange` ao valor string,
+// para que testes de digitação/máscara funcionem com userEvent.
+const TextFieldContext = React.createContext({})
+
+const TextFieldMock = ({ children, value, onChange, onBlur, name, type, isInvalid, ...rest }) => {
+  // `isRequired` não vira atributo DOM válido — descartamos antes de espalhar em `rest`.
+  delete rest.isRequired
+  return React.createElement(
+    TextFieldContext.Provider,
+    { value: { value, onChange, onBlur, name, type } },
+    React.createElement(
+      'div',
+      { 'data-testid': 'TextField', 'data-invalid': isInvalid ? 'true' : undefined, ...rest },
+      children,
+    ),
+  )
+}
+TextFieldMock.displayName = 'TextField'
+
+const InputMock = ({ onChange: ownOnChange, ...rest }) => {
+  const ctx = React.useContext(TextFieldContext)
+  return React.createElement('input', {
+    name: ctx.name,
+    type: ctx.type,
+    value: ctx.value ?? '',
+    onChange: (event) => {
+      ctx.onChange?.(event.target.value)
+      ownOnChange?.(event)
+    },
+    onBlur: ctx.onBlur,
+    ...rest,
+  })
+}
+InputMock.displayName = 'Input'
+
+const LabelMock = ({ children, ...rest }) => React.createElement('label', rest, children)
+LabelMock.displayName = 'Label'
+
+const FieldErrorMock = ({ children, ...rest }) =>
+  React.createElement('span', { 'data-testid': 'FieldError', ...rest }, children)
+FieldErrorMock.displayName = 'FieldError'
+
+const PaginationMock = createNestedComponent('Pagination', [
+  'Summary',
+  'Content',
+  'Item',
+  'Link',
+  'Previous',
+  'PreviousIcon',
+  'Next',
+  'NextIcon',
+])
+
+// `buttonVariants` (CVA) — nos testes só precisa devolver uma className qualquer.
+const buttonVariants = () => 'button'
+
 module.exports = {
   Avatar: AvatarMock,
   AlertDialog: AlertDialogMock,
   Button: createMockComponent('Button'),
+  buttonVariants,
   Dropdown: DropdownMock,
   DropdownItem: createMockComponent('DropdownItem'),
   Breadcrumbs: BreadcrumbsMock,
@@ -52,5 +114,10 @@ module.exports = {
   Skeleton: createMockComponent('Skeleton'),
   Spinner: createMockComponent('Spinner'),
   HeroUIProvider: createMockComponent('HeroUIProvider'),
-  Card: createMockComponent('Card'),
+  Card: CardMock,
+  Pagination: PaginationMock,
+  TextField: TextFieldMock,
+  Input: InputMock,
+  Label: LabelMock,
+  FieldError: FieldErrorMock,
 }

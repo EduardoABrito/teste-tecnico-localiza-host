@@ -38,6 +38,11 @@ export default defineConfig({
     timeout: 120_000,
     env: {
       NEXT_PUBLIC_API_MOCKING: 'enabled',
+      // Aponta o remote entry para uma porta morta: o `RemoteAddressForm` cai no
+      // fallback manual (host-owned, determinístico) em vez de depender do Remote
+      // (:3001) e da rede do ViaCEP. Assim o E2E do Host não fica flaky por causa
+      // de um repo externo — e ainda exercita o caminho de degradação graciosa.
+      NEXT_PUBLIC_REMOTE_ENTRY: 'http://localhost:9/remoteEntry.js',
     },
   },
 })

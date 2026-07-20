@@ -17,7 +17,7 @@ export const AppShell = ({ children }: AppShellParams) => {
         <EnvBar env={nodeEnv} />
         <Navbar />
       </div>
-      {children}
+      <div className={styles.content()}>{children}</div>
       <Footer />
     </>
   )
